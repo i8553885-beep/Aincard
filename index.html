@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#071323">
+  <title>SAO: Chronicles</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="game-root">
+    <section id="main-menu" class="screen">
+      <div class="menu-atmosphere"></div>
+      <div class="brand"><div class="brand-mark">✧</div><div class="brand-name">SAO <span>CHRONICLES</span></div><small>THE WORLD IS YOURS TO DISCOVER</small></div>
+      <div class="menu-panel">
+        <div class="eyebrow">SYSTEM INTERFACE · ONLINE</div>
+        <h1>Добро пожаловать<br><em>в новый мир</em></h1>
+        <p class="muted">Твоя история начинается здесь.</p>
+        <button id="new-game" class="primary-btn">НАЧАТЬ ПРИКЛЮЧЕНИЕ <b>↗</b></button>
+        <button id="continue-game" class="menu-btn">ПРОДОЛЖИТЬ</button>
+        <button id="open-settings" class="menu-btn">НАСТРОЙКИ</button>
+        <button id="open-admin-login" class="menu-btn admin-link">АДМИНИСТРАТОР</button>
+      </div>
+      <div class="menu-footer"><span>BUILD 0.1.0 · PROTOTYPE</span><span>© CHRONICLES PROJECT</span></div>
+    </section>
+
+    <section id="loading-screen" class="screen hidden">
+      <div class="loading-art"><div class="loading-orb"></div><div class="loading-ring"></div></div>
+      <div class="loading-copy"><div class="eyebrow">INITIALIZING WORLD</div><h2 id="loading-title">Подготовка мира...</h2><p id="loading-tip">«Даже самое длинное путешествие начинается с первого шага».</p>
+      <div class="progress-track"><div id="progress-fill"></div></div><div class="progress-meta"><span id="loading-status">Загрузка ресурсов</span><b id="progress-value">0%</b></div></div>
+    </section>
+
+    <section id="character-screen" class="screen hidden">
+      <div class="character-card">
+        <div class="eyebrow">PLAYER REGISTRATION · 01</div><h2>Создание персонажа</h2>
+        <p class="muted">Выбери имя и начальный боевой стиль.</p>
+        <label>ИМЯ ПЕРСОНАЖА<input id="character-name" maxlength="16" value="Путник" autocomplete="off"></label>
+        <label>КЛАСС<select id="character-class"><option value="Мечник">Мечник — баланс атаки и защиты</option><option value="Ассасин">Ассасин — скорость и критический урон</option><option value="Страж">Страж — защита и выносливость</option><option value="Маг">Маг — сила специальных навыков</option><option value="Лучник">Лучник — атаки на расстоянии</option></select></label>
+        <button id="enter-world" class="primary-btn">ВОЙТИ В МИР <b>↗</b></button>
+        <button id="back-to-menu" class="menu-btn">НАЗАД</button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="hidden">
+      <canvas id="world-canvas"></canvas>
+      <header class="hud-top">
+        <div class="player-info"><div class="avatar">⚔</div><div><b id="hud-name">Путник</b><small id="hud-class">Мечник · Уровень 1</small></div></div>
+        <div class="currency">◇ <span id="gold-value">120</span></div>
+        <button id="pause-btn" class="icon-btn">Ⅱ</button>
+      </header>
+      <div class="hud-left">
+        <div class="stat-line"><span>HP</span><div class="stat-track"><i id="hp-fill"></i></div><b id="hp-text">100/100</b></div>
+        <div class="stat-line"><span>STA</span><div class="stat-track stamina"><i id="sta-fill"></i></div><b id="sta-text">100/100</b></div>
+        <div class="level-line">УРОВЕНЬ <b id="level-value">1</b> <span>·</span> EXP <b id="exp-value">0 / 100</b></div>
+      </div>
+      <div class="location-tag"><span class="pulse"></span> ПОЛЕ · ПЕРВЫЙ ЯРУС</div>
+      <div id="interaction-hint" class="interaction-hint hidden">Рядом: <b>Старый камень</b></div>
+      <div class="mobile-controls">
+        <div id="joystick" class="joystick"><div id="stick-knob"></div></div>
+        <div class="action-buttons"><button id="run-btn" class="action-btn">БЕГ</button><button id="jump-btn" class="action-btn">↑</button><button id="attack-btn" class="action-btn attack">⚔</button><button id="interact-btn" class="action-btn interact hidden">↗</button></div>
+      </div>
+      <nav class="quick-menu">
+        <button data-panel="character">♙<small>ГЕРОЙ</small></button><button data-panel="inventory">▣<small>СУМКА</small></button><button data-panel="skills">✧<small>НАВЫКИ</small></button><button data-panel="quests">☷<small>ЗАДАНИЯ</small></button><button data-panel="system">☰<small>СИСТЕМА</small></button>
+      </nav>
+      <div id="game-toast" class="toast hidden"></div>
+    </section>
+
+    <div id="panel-backdrop" class="backdrop hidden">
+      <div class="game-panel"><button id="close-panel" class="close-btn">×</button><div id="panel-content"></div></div>
+    </div>
+
+    <div id="modal-backdrop" class="backdrop hidden">
+      <div class="modal-card"><button id="close-modal" class="close-btn">×</button><div id="modal-content"></div></div>
+    </div>
+  </div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
